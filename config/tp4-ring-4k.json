@@ -35,6 +35,23 @@
       "kv_cache_memory_bytes": 11274289152,
       "prefix_cache_retention_interval": 8192,
       "renderer_num_workers": "auto"
+    },
+    "environment": {
+      "SPARKNET_ROCE_MESH_TIMEOUT_MS": "120000"
+    },
+    "container": {
+      "mounts": [
+        [
+          "{checkout}/cache",
+          "/cache",
+          "rw"
+        ],
+        [
+          "{checkout}/patches/site/mesh_timeout_mesh.py",
+          "/usr/local/lib/python3.14/dist-packages/sparknet/oneshot/mesh.py",
+          "ro"
+        ]
+      ]
     }
   }
 }
