@@ -1,0 +1,40 @@
+{
+  "extends": {
+    "config": "config/cluster.json",
+    "shape": "tp4-ring"
+  },
+  "notes": "4K-page unqualified TP4 ring on 126-129: stock 4KiB pages, no memory saver, 256K context, 16 seqs, 10.5 GiB KV per rank.",
+  "set": {
+    "nodes_config": "config/nodes-ring4.local.json",
+    "host": {
+      "kernel": {
+        "release": "7.0.0-1027-nvidia",
+        "page_size": 4096,
+        "memory_saver_required": false
+      },
+      "fan_control": false
+    },
+    "deployment": {
+      "repository": "/home/clouder/git/spark-ds41f.git",
+      "path": "{home}/projects/spark-ds41f",
+      "launch_enabled": true,
+      "branch": "site-4k-ring"
+    },
+    "model": "ds41f-1214-local",
+    "models": {
+      "ds41f-1214-local": {
+        "snapshot": "{home}/models/DeepSeek-V4.1-Flash-1214",
+        "blobs": "{home}/models/DeepSeek-V4.1-Flash-1214",
+        "notes": "DeepSeek-V4.1-Flash-1214 local snapshot"
+      }
+    },
+    "sizing": {
+      "max_model_len": 262144,
+      "max_num_seqs": 16,
+      "max_num_batched_tokens": 8192,
+      "kv_cache_memory_bytes": 11274289152,
+      "prefix_cache_retention_interval": 8192,
+      "renderer_num_workers": "auto"
+    }
+  }
+}
