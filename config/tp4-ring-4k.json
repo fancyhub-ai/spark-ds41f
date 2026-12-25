@@ -18,7 +18,8 @@
       "repository": "/home/clouder/git/spark-ds41f.git",
       "path": "{home}/projects/spark-ds41f",
       "launch_enabled": true,
-      "branch": "site-4k-ring"
+      "branch": "site-4k-ring",
+      "ready_url": "http://127.0.0.1:8888/v1/models"
     },
     "model": "ds41f-1214-local",
     "models": {
@@ -53,5 +54,8 @@
         ]
       ]
     }
+  },
+  "serve_options": {
+    "--port": "8888"
   }
 }
