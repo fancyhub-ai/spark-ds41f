@@ -51,6 +51,11 @@
           "{checkout}/patches/site/mesh_timeout_mesh.py",
           "/usr/local/lib/python3.14/dist-packages/sparknet/oneshot/mesh.py",
           "ro"
+        ],
+        [
+          "{checkout}/packages/spark_ds41/spark_ds41/runner/mixin.py",
+          "/usr/local/lib/python3.14/dist-packages/spark_ds41/runner/mixin.py",
+          "ro"
         ]
       ]
     }

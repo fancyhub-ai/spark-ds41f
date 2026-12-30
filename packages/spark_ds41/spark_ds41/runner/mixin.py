@@ -2689,7 +2689,13 @@ class SparkModelRunnerMixin:
             think_start, think_end, dsml_id, eos_id, special_floor = (
                 self._lite_special_token_ids()
             )
-            ms.sync_lite_requests_device()
+            if (
+                ms is not None
+                and getattr(ms, "lite_requests", None) is not None
+                and getattr(ms, "_lite_requests_dirty", False)
+            ):
+                ms.lite_requests.copy_to_uva()
+                ms._lite_requests_dirty = False
             sampled, num_sampled, num_rejected, fused_alts = (
                 lite_greedy_rejection_sample_fused(
                     row_topk,
