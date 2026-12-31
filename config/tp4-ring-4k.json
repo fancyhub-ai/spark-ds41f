@@ -62,5 +62,8 @@
   },
   "serve_options": {
     "--port": "8888"
+  },
+  "add_serve_options": {
+    "--default-chat-template-kwargs": "{\"enable_thinking\": false, \"reasoning_effort\": \"low\"}"
   }
 }
