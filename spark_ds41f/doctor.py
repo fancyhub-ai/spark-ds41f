@@ -1973,7 +1973,10 @@ def image_content_identity(image: dict) -> dict:
         raise ValueError("running image has no runtime Config")
     if config.get("Labels") is not None and not isinstance(config["Labels"], dict):
         raise ValueError("running image has invalid source labels")
-    content = json.dumps({"layers": layers, "config": config}, sort_keys=True, separators=(",", ":"))
+    # Docker 28's overlay2 store serializes unset optional fields as null in inspect, while
+    # Docker 29's containerd store omits them; both describe the same runtime configuration.
+    canonical_config = {key: value for key, value in config.items() if value is not None}
+    content = json.dumps({"layers": layers, "config": canonical_config}, sort_keys=True, separators=(",", ":"))
     return {
         "image_layers": layers,
         "image_content_sha256": hashlib.sha256(content.encode("utf-8")).hexdigest(),

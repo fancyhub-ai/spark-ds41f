@@ -48,6 +48,29 @@ class ImageDistributionTest(unittest.TestCase):
         self.assertEqual(identity, spark.image_content_identity(self.image))
         self.assertEqual(differ, [])
 
+    def test_null_optional_config_fields_are_store_independent(self):
+        overlay2_28 = copy.deepcopy(self.image)
+        overlay2_28["Config"].update({"Cmd": None, "OnBuild": None, "Volumes": None})
+        containerd_29 = copy.deepcopy(overlay2_28)
+        for key in ("Cmd", "OnBuild", "Volumes"):
+            del containerd_29["Config"][key]
+        self.assertEqual(spark.image_content_identity(overlay2_28),
+                         spark.image_content_identity(containerd_29))
+        self.image = overlay2_28
+        self.held["worker"] = containerd_29
+        identity, problem, differ = self.copies()
+        self.assertIsNone(problem)
+        self.assertEqual(identity, spark.image_content_identity(overlay2_28))
+        self.assertEqual(differ, [])
+
+    def test_non_null_command_difference_still_changes_identity(self):
+        with_null = copy.deepcopy(self.image)
+        with_null["Config"]["Cmd"] = None
+        explicit = copy.deepcopy(with_null)
+        explicit["Config"]["Cmd"] = ["sh"]
+        self.assertNotEqual(spark.image_content_identity(with_null),
+                            spark.image_content_identity(explicit))
+
     def test_equal_layers_with_different_source_labels_or_environment_need_repair(self):
         for field, changed in (("Labels", {"source.tree": "stale"}), ("Env", ["MODE=bad"])):
             with self.subTest(field=field):
